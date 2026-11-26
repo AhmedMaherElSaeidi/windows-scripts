@@ -1,254 +1,119 @@
-# BubbleReader
+# Windows Scripts
 
-A Python-based bubble-sheet reader that processes scanned forms, detects marked bubbles, extracts handwritten digits, and exports structured results to CSV.
+A collection of useful Windows scripts designed to automate tasks, simplify system management, and improve productivity.
 
 ## Overview
 
-**BubbleReader** automates the extraction of information from bubble-based forms using computer vision and digit recognition.
+This repository contains scripts and utilities for Windows that help automate repetitive tasks, simplify configuration, and provide useful system tools.
 
-The project processes form images to identify selected options and extract information such as IDs, numbers, shifts, crews, unit values, and handwritten digits.
+The scripts are organized by functionality to make them easy to find, understand, and use.
 
 ## Features
 
-- Image preprocessing using OpenCV
-- Grayscale conversion and Gaussian blur
-- Automatic thresholding using Otsu's method
-- Detection of filled bubbles
-- Extraction of selected form fields
-- Handwritten digit recognition using TensorFlow
-- Data processing with Pandas
-- Saving extracted images and results as CSV files
+- Windows task automation
+- System utilities
+- Configuration and customization scripts
+- Productivity tools
+- Maintenance and troubleshooting utilities
+- Command-line automation
 
-## Tech Stack
+## Repository Structure
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| OpenCV | Image processing |
-| TensorFlow | Handwritten digit recognition |
-| NumPy | Numerical operations |
-| Pandas | Data processing and CSV export |
-| Pillow | Image utilities |
-
-## Project Structure
-
-```text
-BubbleReader/
+\`\`\`text
+windows-scripts/
 │
-├── public/                 # Saved images and generated results
+├── scripts/             # Windows automation scripts
+│   ├── batch/           # Batch (.bat / .cmd) scripts
+│   └── powershell/      # PowerShell (.ps1) scripts
 │
-├── BubbleReader.py         # Main bubble-sheet processing class
-├── DigitReader.py          # Handwritten digit recognition
-├── Utils.py                # Bubble detection and helper utilities
-├── config.py               # Form labels and coordinate configuration
-├── geometry.py              # Geometric utilities
-├── index.py                # Main entry point
+├── utilities/            # Additional utilities
 │
-├── requirements.txt         # Python dependencies
-└── README.md
-```
+├── README.md             # Repository documentation
+└── LICENSE               # License information
+\`\`\`
+
+> The directory structure may vary depending on the scripts included in the repository.
 
 ## Requirements
 
-Before running the project, make sure you have:
+- Windows 10 or Windows 11
+- Command Prompt or PowerShell
+- Administrator privileges for scripts that modify system settings
 
-- Python 3.10 or a compatible version for the installed TensorFlow release
-- pip
-- Git
+Some scripts may require additional software or Windows features.
 
-> TensorFlow and OpenCV compatibility can vary depending on your Python version and operating system.
-
-## Installation
+## Getting Started
 
 ### 1. Clone the repository
 
-```bash
-git clone https://github.com/AhmedMaherElSaeidi/BubbleReader.git
-```
+\`\`\`bash
+git clone https://github.com/AhmedMaherElSaeidi/windows-scripts.git
+\`\`\`
 
-### 2. Navigate to the project directory
+### 2. Navigate to the repository
 
-```bash
-cd BubbleReader
-```
+\`\`\`bash
+cd windows-scripts
+\`\`\`
 
-### 3. Create a virtual environment
+### 3. Browse the scripts
 
-**Windows:**
+Navigate to the directory containing the script you want to use.
 
-```bash
-python -m venv .venv
-```
+Review the script's documentation and requirements before running it.
 
-Activate it:
+## Usage
 
-```bash
-.venv\Scripts\activate
-```
+### Batch Scripts
 
-**Linux / macOS:**
+Batch scripts use the following extensions:
 
-```bash
-python3 -m venv .venv
-```
+- \`.bat\`
+- \`.cmd\`
 
-Activate it:
+Run a script using Command Prompt:
 
-```bash
-source .venv/bin/activate
-```
+\`\`\`cmd
+script-name.bat
+\`\`\`
 
-### 4. Install dependencies
+### PowerShell Scripts
 
-```bash
-python -m pip install --upgrade pip
-```
+PowerShell scripts use the \`.ps1\` extension.
 
-```bash
-pip install -r requirements.txt
-```
+Run a script from PowerShell:
 
-## Running the Project
+\`\`\`powershell
+.\script-name.ps1
+\`\`\`
 
-Run the main entry point:
+Some scripts may require administrator privileges.
 
-```bash
-python index.py
-```
+## Safety & Disclaimer
 
-Depending on how your input images and configuration are set up, the application processes the bubble sheets using the configured coordinates and recognition logic.
+Scripts in this repository may interact with Windows system settings, files, services, registry entries, or installed applications.
 
-## Using BubbleReader as a Python Module
+Before running any script:
 
-You can use the `BubbleReader` class directly to process a form image.
+- Review its source code.
+- Understand what changes it makes.
+- Back up important data.
+- Verify that the script is appropriate for your Windows version.
+- Test potentially disruptive changes in a safe environment.
 
-```python
-from BubbleReader import BubbleReader
-
-reader = BubbleReader()
-
-result_path = reader.read_bubblesheet(
-    bubble_path="path/to/bubble_sheet.png",
-    save_path="./public"
-)
-
-print("Generated result:", result_path)
-```
-
-### Processing workflow
-
-The processing pipeline follows these steps:
-
-1. Load the input image.
-2. Convert the image to grayscale.
-3. Apply Gaussian blur.
-4. Apply binary thresholding using Otsu's method.
-5. Detect marked bubbles based on configured coordinates.
-6. Extract handwritten digits.
-7. Build a structured dataset.
-8. Export the extracted information to a CSV file.
-
-## Configuration
-
-The `config.py` file contains the configuration required to interpret the bubble-sheet layout, including:
-
-- Form labels
-- Bubble positions
-- ID field coordinates
-- Number field coordinates
-- Shift selection coordinates
-- Crew selection coordinates
-- Unit selection coordinates
-- Handwritten digit locations
-
-**Important:** The coordinates in the configuration file must match the layout and dimensions of the forms you want to process.
-
-If your form layout changes, update the relevant coordinate definitions before processing the new forms.
-
-## Output
-
-The project generates output files in the `public/` directory.
-
-### Extracted images
-
-Images containing selected regions of the original forms can be saved for reference.
-
-### CSV results
-
-Processed information is exported as CSV files, which can be opened using:
-
-- Microsoft Excel
-- Google Sheets
-- Pandas
-- Other CSV-compatible applications
-
-Example output filename:
-
-```text
-results_YYYYMMDD_HHMMSS_RANDOM.csv
-```
-
-The exported data contains extracted form information such as:
-
-- ID
-- Number
-- Shift
-- Crew
-- Daily units
-- Overtime units
-- PA units
-- DU units
-
-## Dependencies
-
-Dependencies are managed through `requirements.txt`.
-
-Install them with:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Troubleshooting
-
-### ModuleNotFoundError
-
-Make sure your virtual environment is activated and all dependencies are installed.
-
-```bash
-pip install -r requirements.txt
-```
-
-### Image cannot be loaded
-
-Verify that the input image path is correct and that the image is in a supported format.
-
-### Incorrect bubble detection
-
-Check the following:
-
-- The input image is aligned correctly.
-- The image dimensions match the configured form coordinates.
-- The form is sufficiently clear.
-- The bubble coordinates in `config.py` are correct.
-
-### Handwritten digit recognition issues
-
-Ensure that the input image quality is sufficient and that the digit regions are correctly configured.
-
-### TensorFlow installation errors
-
-Check your Python version and operating system compatibility with the TensorFlow version specified in `requirements.txt`.
+Scripts are provided for educational and personal use. Use them at your own discretion.
 
 ## Contributing
 
-Contributions, suggestions, and bug reports are welcome.
+Contributions are welcome!
 
 1. Fork the repository.
 2. Create a new branch.
 3. Make your changes.
-4. Test your changes.
+4. Test your scripts.
 5. Submit a pull request.
+
+When contributing, please include documentation explaining the purpose, requirements, and usage of each script.
 
 ## Author
 
@@ -258,4 +123,4 @@ GitHub: [AhmedMaherElSaeidi](https://github.com/AhmedMaherElSaeidi)
 
 ## License
 
-Please refer to the repository's license information before using or distributing this project.
+See the [LICENSE](LICENSE) file for details.
